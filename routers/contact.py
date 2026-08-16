@@ -18,9 +18,10 @@ async def get_contact_all():
         created_at=dummy_date
         ),]
 
-@router.post("/contacts") # 新規作成
-async def create_contact():
-    pass
+@router.post("/contacts", response_model=contact_schema.Contact) # 新規作成
+# 引数にモデル指定 model_dump()は辞書生成
+async def create_contact(body: contact_schema.Contact):
+    return contact_schema.Contact(**body.model_dump())
 
 @router.get("/contacts/{contact_id}") # 詳細表示
 async def get_contact():
